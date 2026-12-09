@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://plugins.dprint.dev/dprint/dprint-plugin-gleam/0.0.0/schema.json",
+  "description": "dprint-plugin-gleam has no configuration options, since `gleam format` has none.",
+  "type": "object",
+  "x-playground": {
+    "input": [
+      "import gleam/int",
+      "import gleam/io",
+      "import gleam/list.{map,filter}",
+      "",
+      "pub type Shape{Circle(radius:Float) Rectangle(width:Float,height:Float)}",
+      "",
+      "/// Gets the area of a shape.",
+      "pub fn area(shape:Shape)->Float{",
+      "case shape{",
+      "Circle(radius)->3.14*.radius*.radius",
+      "Rectangle(width,height)->width*.height}}",
+      "",
+      "pub fn main(){",
+      "  let numbers=[1,2,3,4,5,6,7,8,9,10]",
+      "  let total=numbers|>filter(fn(n){n%2==0})|>map(fn(n){n*n})|>list.fold(0,int.add)",
+      "  io.println(\"total: \"<>int.to_string(total))",
+      "}"
+    ]
+  },
+  "properties": {}
+}

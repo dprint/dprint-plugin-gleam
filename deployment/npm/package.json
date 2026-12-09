@@ -1,0 +1,29 @@
+{
+  "name": "@dprint/gleam",
+  "version": "0.0.0",
+  "description": "Wasm buffer for dprint-plugin-gleam.",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dprint/dprint-plugin-gleam.git"
+  },
+  "keywords": [
+    "gleam",
+    "code",
+    "formatter",
+    "dprint"
+  ],
+  "author": "David Sherret",
+  "license": "MIT AND Apache-2.0",
+  "bugs": {
+    "url": "https://github.com/dprint/dprint-plugin-gleam/issues"
+  },
+  "homepage": "https://github.com/dprint/dprint-plugin-gleam#readme",
+  "scripts": {
+    "test": "node index.test.js"
+  },
+  "devDependencies": {
+    "@dprint/formatter": "~0.4.0"
+  }
+}

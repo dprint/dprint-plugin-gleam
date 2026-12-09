@@ -1,0 +1,78 @@
+== should format a module ==
+import gleam/io
+import gleam/list.{map,filter}
+
+pub type Shape{Circle(radius:Float) Rect(w:Float,h:Float)}
+
+pub fn area(s:Shape)->Float{
+case s{
+Circle(r)->3.14*.r*.r
+Rect(w,h)->w*.h}}
+
+pub fn main(){
+let xs=[1,2,3]|>list.map(fn(x){x*2})
+io.println("hi")
+}
+
+[expect]
+import gleam/io
+import gleam/list.{filter, map}
+
+pub type Shape {
+  Circle(radius: Float)
+  Rect(w: Float, h: Float)
+}
+
+pub fn area(s: Shape) -> Float {
+  case s {
+    Circle(r) -> 3.14 *. r *. r
+    Rect(w, h) -> w *. h
+  }
+}
+
+pub fn main() {
+  let xs = [1, 2, 3] |> list.map(fn(x) { x * 2 })
+  io.println("hi")
+}
+
+== should keep comments ==
+//// A module comment.
+
+/// Adds one.
+pub fn add_one(x:Int)->Int{
+  // the answer
+  x+1 // trailing
+}
+
+[expect]
+//// A module comment.
+
+/// Adds one.
+pub fn add_one(x: Int) -> Int {
+  // the answer
+  x + 1
+  // trailing
+}
+
+== should break lines longer than 80 columns ==
+pub fn main() {
+  let result = some_function_name(first_argument, second_argument, third_argument)
+  result
+}
+
+[expect]
+pub fn main() {
+  let result =
+    some_function_name(first_argument, second_argument, third_argument)
+  result
+}
+
+== should leave formatted text as it is ==
+pub fn main() {
+  Nil
+}
+
+[expect]
+pub fn main() {
+  Nil
+}

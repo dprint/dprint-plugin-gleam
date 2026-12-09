@@ -1,0 +1,43 @@
+[package]
+name = "dprint-plugin-gleam"
+version = "0.0.1"
+authors = ["David Sherret <dsherret@gmail.com>"]
+edition = "2024"
+homepage = "https://github.com/dprint/dprint-plugin-gleam"
+keywords = ["formatting", "formatter", "gleam"]
+license = "MIT"
+repository = "https://github.com/dprint/dprint-plugin-gleam"
+description = "Gleam formatter for dprint via the Gleam compiler's formatter."
+
+[lib]
+crate-type = ["lib", "cdylib"]
+
+[profile.release]
+opt-level = 3
+debug = false
+lto = true
+debug-assertions = false
+overflow-checks = false
+panic = "abort"
+
+[features]
+wasm = ["serde_json", "dprint-core/wasm"]
+
+[dependencies]
+camino = "1"
+dprint-core = { version = "0.80.8", default-features = false }
+ecow = "0.3"
+gleam-format = { git = "https://github.com/gleam-lang/gleam", tag = "v1.19.2" }
+serde = { version = "1.0.210", features = ["derive"] }
+serde_json = { version = "1.0", optional = true }
+thiserror = "2"
+
+# gleam-core depends on getrandom 0.2 (through age), which needs a backend on
+# wasm32-unknown-unknown. Formatting never uses it, so the plugin registers one
+# that errors, rather than the "js" backend the Gleam playground uses.
+[target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dependencies]
+getrandom = { version = "0.2", features = ["custom"] }
+
+[dev-dependencies]
+dprint-development = "0.12.2"
+serde_json = { version = "1.0" }
