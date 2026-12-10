@@ -2,7 +2,7 @@ Wrapper plugin that formats Gleam code via `gleam format`. It runs the formatter
 
 Formats .gleam files.
 
-## Install and Setup
+## Install and setup
 
 In your project's directory with a dprint.json file, run:
 
