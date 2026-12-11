@@ -3,6 +3,19 @@
   "$id": "https://plugins.dprint.dev/dprint/dprint-plugin-gleam/0.0.0/schema.json",
   "description": "dprint-plugin-gleam has no configuration options, since `gleam format` has none.",
   "type": "object",
+  "x-plugin": {
+    "displayName": "gleam",
+    "description": "Gleam formatter (gleam format) wrapper plugin.",
+    "keywords": [
+      "gleam",
+      "gleam-format"
+    ],
+    "configKey": "gleam",
+    "fileExtensions": [
+      "gleam"
+    ],
+    "configExcludes": []
+  },
   "x-playground": {
     "input": [
       "import gleam/int",
