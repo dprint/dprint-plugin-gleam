@@ -51,15 +51,38 @@ $.log(`${summary} Checks passed.`);
 // `inheritPiped` + `captureCombined` streams the output live while also
 // capturing it for the summary at the end.
 async function runChecks(): Promise<{ passed: boolean; output: string }> {
-  const results = [];
-  for (const command of checkCommands()) {
-    results.push(await capture(command()));
+  const results = [
+    await capture($`cargo test`),
+    await capture($`cargo clippy --all-targets --all-features -- -D warnings`),
+  ];
+  const wasmBuild = await capture($`cargo build --target wasm32-unknown-unknown --features wasm --release`);
+  results.push(wasmBuild);
+  const failures = results.filter((r) => r.code !== 0).map((r) => r.combined);
+  if (wasmBuild.code === 0) {
+    const importError = checkWasmImports();
+    if (importError != null) {
+      failures.push(importError);
+    }
   }
-  const failures = results.filter((r) => r.code !== 0);
   return {
     passed: failures.length === 0,
-    output: failures.map((r) => r.combined).join("\n\n"),
+    output: failures.join("\n\n"),
   };
+}
+
+// stand-ins in third_party/ stop applying when gleam moves past their version,
+// and any new wasm-bindgen dependency adds JavaScript imports that dprint
+// doesn't provide. Cargo only warns about unused patches, so inspect the Wasm.
+function checkWasmImports(): string | undefined {
+  const wasmPath = rootDirPath.join("target/wasm32-unknown-unknown/release/dprint_plugin_gleam.wasm");
+  const module = new WebAssembly.Module(Deno.readFileSync(wasmPath.toString()));
+  const imports = WebAssembly.Module.imports(module);
+  if (imports.length === 0) {
+    return undefined;
+  }
+  const list = imports.map((imp) => `${imp.module}.${imp.name}`).join(", ");
+  return `Built Wasm module has unexpected imports: ${list}. `
+    + "Check that the stand-ins in third_party/ still match gleam's dependencies.";
 }
 
 function capture(command: ReturnType<typeof $>) {
@@ -68,16 +91,6 @@ function capture(command: ReturnType<typeof $>) {
     .stderr("inheritPiped")
     .captureCombined()
     .noThrow();
-}
-
-// a function (not a top-level const) so it is hoisted -- `runChecks` is called
-// from top-level code above before a const declared here would be initialized.
-function checkCommands() {
-  return [
-    () => $`cargo test`,
-    () => $`cargo clippy --all-targets --all-features -- -D warnings`,
-    () => $`cargo build --target wasm32-unknown-unknown --features wasm --release`,
-  ];
 }
 
 function getGleamCargoTomlTag(text: string) {
