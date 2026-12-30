@@ -1,0 +1,13 @@
+[package]
+name = "getrandom"
+version = "0.2.17"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "Stand-in for getrandom 0.2, whose js feature enabled by ring pulls in wasm-bindgen imports that dprint doesn't provide."
+
+[features]
+js = []
+std = []
+
+[dependencies]

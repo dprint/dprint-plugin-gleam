@@ -27,17 +27,19 @@ wasm = ["serde_json", "dprint-core/wasm"]
 camino = "1"
 dprint-core = { version = "0.80.8", default-features = false }
 ecow = "0.3"
-gleam-format = { git = "https://github.com/gleam-lang/gleam", tag = "v1.19.2" }
+gleam-format = { git = "https://github.com/gleam-lang/gleam", tag = "v1.20.0" }
 serde = { version = "1.0.210", features = ["derive"] }
 serde_json = { version = "1.0", optional = true }
 thiserror = "2"
 
-# gleam-core depends on getrandom 0.2 (through age), which needs a backend on
-# wasm32-unknown-unknown. Formatting never uses it, so the plugin registers one
-# that errors, rather than the "js" backend the Gleam playground uses.
-[target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dependencies]
-getrandom = { version = "0.2", features = ["custom"] }
-
 [dev-dependencies]
 dprint-development = "0.12.2"
 serde_json = { version = "1.0" }
+
+# gleam-core depends on reqwest (only for Error::http_reqwest_error) and hexpm
+# enables ring's wasm32_unknown_unknown_js feature (which turns on getrandom
+# 0.2's js feature). Both pull in wasm-bindgen imports that dprint doesn't
+# provide, and formatting never calls either, so stand-ins replace them.
+[patch.crates-io]
+getrandom = { path = "third_party/getrandom" }
+reqwest = { path = "third_party/reqwest" }

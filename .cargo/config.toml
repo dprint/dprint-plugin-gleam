@@ -1,0 +1,5 @@
+# gleam-core depends on getrandom 0.4 (through age), which needs a backend on
+# wasm32-unknown-unknown. Formatting never uses it, so select the unsupported
+# backend rather than wasm_js.
+[target.wasm32-unknown-unknown]
+rustflags = ["--cfg", 'getrandom_backend="unsupported"']
